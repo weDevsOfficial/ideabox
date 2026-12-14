@@ -2,6 +2,7 @@ import { useEffect, useState, PropsWithChildren, ReactNode } from 'react';
 import Dropdown from '@/Components/Dropdown';
 import NavLink from '@/Components/NavLink';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink';
+import SiteLogo from '@/Components/SiteLogo';
 import { Link, usePage } from '@inertiajs/react';
 import { PageProps, User } from '@/types';
 import { ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
@@ -24,9 +25,9 @@ export default function Authenticated({
             <div className="flex">
               <div className="flex shrink-0 items-center">
                 <Link href="/admin">
-                  <img
+                  <SiteLogo
                     alt={`${appName} Logo`}
-                    src={appLogo || '/images/logo.svg'}
+                    src={appLogo}
                     loading="lazy"
                     className="block h-9 w-auto"
                   />
