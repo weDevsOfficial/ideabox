@@ -11,6 +11,7 @@ import {
 } from '@heroicons/react/24/outline';
 
 import Dropdown from '@/Components/Dropdown';
+import SiteLogo from '@/Components/SiteLogo';
 import { PageProps } from '@/types';
 
 const FrontendLayout = ({ children }: PropsWithChildren) => {
@@ -34,12 +35,23 @@ const FrontendLayout = ({ children }: PropsWithChildren) => {
           <div className="mb-1 flex items-center justify-between py-3">
             <div className="">
               <Link href="/" className="flex items-center">
-                <img
+                <SiteLogo
                   alt={`${siteName} Logo`}
                   src={logo}
                   loading="lazy"
-                  className="mr-3 h-8 w-8 sm:h-10 sm:w-10"
+                  className={classNames(
+                    'mr-3 h-8 w-8 sm:h-10 sm:w-10',
+                    darkLogo !== logo && 'dark:hidden',
+                  )}
                 />
+                {darkLogo !== logo && (
+                  <SiteLogo
+                    alt={`${siteName} Logo`}
+                    src={darkLogo}
+                    loading="lazy"
+                    className="mr-3 hidden h-8 w-8 sm:h-10 sm:w-10 dark:block"
+                  />
+                )}
                 <span className="text-lg font-semibold sm:text-xl dark:text-gray-300">
                   {siteName}
                 </span>

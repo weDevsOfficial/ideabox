@@ -33,8 +33,8 @@ class SettingDefinitions
                     'app_logo_dark' => [
                         'type' => 'string',
                         'label' => 'Dark Mode Logo',
-                        'description' => 'Logo for dark mode (optional)',
-                        'default' => '/images/logo-dark.svg',
+                        'description' => 'Logo for dark mode (optional, falls back to the main logo)',
+                        'default' => '',
                     ],
                     'footer_text' => [
                         'type' => 'text',
@@ -65,7 +65,7 @@ class SettingDefinitions
                         'type' => 'string',
                         'label' => 'Open Graph Image',
                         'description' => 'Image for Open Graph. Recommended size: 1200x630px',
-                        'default' => '/images/og-image.png',
+                        'default' => '',
                     ],
                 ],
             ],
