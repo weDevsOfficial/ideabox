@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Notifications;
 
 use App\Models\Post;
+use App\Models\User;
 use App\Models\Comment;
 use App\Helpers\Formatting;
 use Illuminate\Bus\Queueable;
@@ -62,8 +63,7 @@ class CommentNotification extends Notification implements ShouldQueue
             $titleExcerpt = Formatting::excerpt($title, 70);
             $commentBody = nl2br(htmlspecialchars(strip_tags($this->comment->body)));
             $statusBadge = "<span style=\"display: inline-block; background-color: {$statusColor}; color: white; padding: 4px 10px; border-radius: 4px; font-weight: bold; font-size: 12px;\">{$statusName}</span>";
-            $emailHash = md5(strtolower(trim($this->comment->user->email ?? 'unknown')));
-            $avatarUrl = "https://www.gravatar.com/avatar/{$emailHash}?s=56&d=mp";
+            $avatarUrl = $this->comment->user->avatar ?? User::DEFAULT_AVATAR;
 
             return (new MailMessage())
                 ->subject("New Comment on: {$titleExcerpt}")

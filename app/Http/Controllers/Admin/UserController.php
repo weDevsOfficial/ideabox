@@ -16,7 +16,7 @@ class UserController extends Controller
         $search = $request->input('search', '');
 
         $users = User::admin()
-            ->select('id', 'name', 'email', 'role', 'created_at')
+            ->select('id', 'name', 'email', 'role', 'avatar_url', 'created_at')
             ->when($search, function ($query, $search) {
                 return $query->where(function ($q) use ($search) {
                     $q->where('name', 'LIKE', '%' . $search . '%')
@@ -26,8 +26,8 @@ class UserController extends Controller
             ->orderBy('created_at', 'desc')
             ->paginate(30);
 
-        // Show email in the table
-        $users->getCollection()->each->makeVisible(['email', 'created_at']);
+        // Show email and role in the table
+        $users->getCollection()->each->makeVisible(['email', 'role', 'created_at']);
 
         return inertia('Admin/User/Index', [
             'users' => $users,
@@ -90,7 +90,7 @@ class UserController extends Controller
     {
         $search = $request->input('search', '');
 
-        $users = User::select('id', 'name', 'email', 'role', 'created_at')
+        $users = User::select('id', 'name', 'email', 'role', 'avatar_url', 'created_at')
             ->where('role', User::ROLE_USER)
             ->when($search, function ($query, $search) {
                 return $query->where(function ($q) use ($search) {
@@ -102,8 +102,8 @@ class UserController extends Controller
             ->paginate(30);
 
 
-        // Show email in the table
-        $users->getCollection()->each->makeVisible(['email', 'created_at']);
+        // Show email and role in the table
+        $users->getCollection()->each->makeVisible(['email', 'role', 'created_at']);
 
         return inertia('Admin/User/Index', [
             'users' => $users,

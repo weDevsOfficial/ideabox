@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Notifications;
 
 use App\Models\Post;
+use App\Models\User;
 use App\Helpers\Formatting;
 use Illuminate\Bus\Queueable;
 use Illuminate\Support\HtmlString;
@@ -56,7 +57,7 @@ class NewFeedbackPosted extends Notification implements ShouldQueue
             $body = nl2br(htmlspecialchars(strip_tags($this->post->body)));
             $statusBadge = "<span style=\"display: inline-block; background-color: {$statusColor}; color: white; padding: 4px 10px; border-radius: 4px; font-weight: bold; font-size: 12px;\">{$statusName}</span>";
             $posterName = htmlspecialchars($this->post->creator->name ?? 'Anonymous', ENT_QUOTES, 'UTF-8');
-            $posterAvatar = $this->post->creator->avatar ?? 'https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y';
+            $posterAvatar = $this->post->creator->avatar ?? User::DEFAULT_AVATAR;
 
             return (new MailMessage())
                 ->subject('New Feedback Posted: ' . Formatting::excerpt($title, 70))

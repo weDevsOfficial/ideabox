@@ -18,6 +18,8 @@ class User extends Authenticatable implements MustVerifyEmail
     public const ROLE_ADMIN = 'admin';
     public const ROLE_USER = 'user';
 
+    public const DEFAULT_AVATAR = 'https://www.gravatar.com/avatar/00000000000000000000000000000000?s=56&d=mp&f=y';
+
     /**
      * The attributes that are mass assignable.
      *
@@ -45,6 +47,10 @@ class User extends Authenticatable implements MustVerifyEmail
         'created_at',
         'updated_at',
         'google_id',
+        // Public pages send users to the browser. Use makeVisible() where a page needs these fields.
+        'email',
+        'role',
+        'email_preferences',
     ];
 
     /**
@@ -82,17 +88,13 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
-     * Get the user's avatar.
+     * Get the user's avatar. It is public, so it must not contain a hash of the email.
      *
      * @return string
      */
     public function getAvatarAttribute(): string
     {
-        if ($this->avatar_url) {
-            return $this->avatar_url;
-        }
-
-        return 'https://www.gravatar.com/avatar/' . md5($this->email) . '?s=56&d=mm';
+        return $this->avatar_url ?: self::DEFAULT_AVATAR;
     }
 
     public function scopeAdmin($query)
