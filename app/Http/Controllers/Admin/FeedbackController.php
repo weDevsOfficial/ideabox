@@ -84,6 +84,7 @@ class FeedbackController extends Controller
     public function show(Post $post)
     {
         $post->load('creator', 'board', 'status', 'by');
+        $post->creator?->makeVisible('role');
 
         $boards = Board::select('id', 'name', 'posts', 'slug')->get();
         $statuses = Status::select('id', 'name', 'color')->get();

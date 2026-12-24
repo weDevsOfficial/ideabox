@@ -37,7 +37,8 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'auth' => [
-                'user' => $request->user(),
+                // A copy, so the fields stay hidden when the page sends the same user in another prop.
+                'user' => $request->user() === null ? null : (clone $request->user())->makeVisible(['email', 'role']),
             ],
             'appName' => Settings::get('app_name'),
             'appLogo' => Settings::get('app_logo'),

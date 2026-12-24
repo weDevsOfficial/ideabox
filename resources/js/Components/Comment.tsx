@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import classNames from 'classnames';
 import { usePage } from '@inertiajs/react';
 
 import { CommentType, PageProps, PostType, User } from '@/types';
@@ -53,10 +52,7 @@ const Comment = ({
       <div className="mr-3 w-9">
         <img
           src={commentState.user?.avatar}
-          className={classNames(
-            'h-7 w-7 rounded-full',
-            commentState.user?.role === 'admin' ? 'ring-2 ring-indigo-500' : '',
-          )}
+          className="h-7 w-7 rounded-full"
         />
       </div>
 
